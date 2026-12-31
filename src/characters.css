@@ -1,0 +1,341 @@
+.roster {
+  position: absolute;
+  inset: 80px 0 0;
+  overflow: auto;
+  display: flex;
+  padding: 22px 4vw 50px;
+  color: #f5fbff;
+}
+main:has(.roster) .sky {
+  filter: brightness(0.58) blur(4px);
+  scale: 1.04;
+}
+.slots {
+  width: min(882px, 100%);
+  margin: auto;
+}
+.slots h1 {
+  font-size: clamp(38px, 4vw, 62px);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 12px 0 24px;
+  font-family: Rajdhani, sans-serif;
+}
+.slots h1 span {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #74e3ff;
+}
+.slotGrid,
+.identityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.slot1 {
+  --accent: #65e1ff;
+  --wash: #18a7e127;
+}
+.slot2 {
+  --accent: #c0aaff;
+  --wash: #995fff29;
+}
+.slot,
+.identityForm {
+  background: linear-gradient(125deg, var(--wash), transparent 70%), #091323ed;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 12px 46px #01081752;
+  color: white;
+  padding: 24px;
+}
+.slot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--accent);
+}
+.slotTitle,
+.age {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.slotTitle strong,
+.slotAction,
+.slotTitle small,
+.identityForm h2,
+.slotBody h2 {
+  font-family: Rajdhani, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.slotTitle strong {
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+.slotTitle small {
+  opacity: 1;
+  background: var(--wash);
+  color: var(--accent);
+  border-radius: 5px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 5px 9px;
+}
+.slotBody {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 24px 0;
+  min-height: 278px;
+  overflow-wrap: anywhere;
+  gap: 8px;
+}
+.slotBody h2 {
+  font-size: 27px;
+  margin: 6px 0 0;
+  line-height: 1.1;
+  max-width: 100%;
+}
+.slotBody p {
+  margin: 0;
+  color: #b5c6db;
+  max-width: 265px;
+  line-height: 1.45;
+}
+.slotBody small {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  opacity: 1;
+}
+.portrait,
+.slotEmpty {
+  height: 142px;
+  width: 142px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 0 3px var(--wash);
+  border: 1px solid var(--accent);
+}
+.slotEmpty {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  border: 1px dashed;
+  background: var(--wash);
+}
+.roster .slotAction {
+  background: var(--accent);
+  color: #061526;
+  width: 100%;
+  margin: 0;
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  letter-spacing: 0.7px;
+  line-height: 1.2;
+  font-size: 17px;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.slotAction svg {
+  margin: 0;
+  flex-shrink: 0;
+}
+.slots .access {
+  background: #071526db;
+  font-size: 14px;
+  color: #c5d6e8;
+}
+.roster .overlay {
+  backdrop-filter: blur(7px);
+  background: #010710ab;
+}
+.identityForm {
+  width: min(640px, 95vw);
+  padding: 30px;
+  max-height: 92dvh;
+  overflow: auto;
+}
+.identityForm h2 {
+  font-size: 34px;
+  margin: 4px 0 18px;
+  color: var(--accent);
+}
+.identityGrid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  margin-bottom: 20px;
+}
+.identityForm label {
+  text-transform: none;
+  color: #dae6f3;
+}
+.identityForm input {
+  border-color: #324563;
+  color: white;
+  background: #091425;
+  color-scheme: dark;
+  font-size: 16px;
+}
+.identityForm input:focus {
+  outline: 2px solid var(--accent);
+}
+.identityForm .close:hover {
+  background: #ffffff22;
+}
+.age {
+  font-size: 14px;
+  margin: -4px 0 16px;
+  color: #b3c4d6;
+}
+.age strong {
+  color: var(--accent);
+}
+.imagePicker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--accent, #69cfee);
+  background: #071729;
+  color: #d0f0ff;
+  overflow: hidden;
+  border-radius: 12px;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  margin: 0 auto 10px;
+  max-width: 246px;
+}
+.imagePicker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+  z-index: 2;
+}
+.imagePicker:focus-within {
+  outline: 2px solid var(--accent, #66deff);
+}
+.imagePicker span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 10px 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #102840dd;
+  color: white;
+  font-size: 14px;
+}
+.imagePicker img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.uploadBox {
+  text-align: center;
+}
+.uploadBox small {
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+.formFailure,
+.uploadBox [role="alert"] {
+  padding: 10px;
+  border-radius: 6px;
+  background: #552838;
+  color: #ffdee3;
+}
+.dni h2 img.avatar {
+  width: 80px;
+  height: 80px;
+}
+@media (max-width: 740px) {
+  .roster {
+    inset: 66px 0 0;
+    padding: 12px 5vw 30px;
+  }
+  .slotGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .slots h1 {
+    margin: 8px 0 14px;
+    font-size: 33px;
+  }
+  .slot {
+    padding: 16px;
+  }
+  .slotBody {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    gap: 4px 15px;
+    min-height: 0;
+    padding: 16px 0;
+    justify-items: start;
+    text-align: left;
+  }
+  .slotBody h2 {
+    font-size: 20px;
+  }
+  .slotBody p {
+    font-size: 14px;
+  }
+  .slotEmpty,
+  .portrait {
+    grid-row: 1/4;
+    width: 86px;
+    height: 86px;
+    border-radius: 12px;
+  }
+  .slotTitle strong {
+    font-size: 20px;
+  }
+  .identityForm {
+    padding: 20px;
+  }
+  .identityGrid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .imagePicker {
+    width: 146px;
+  }
+  .identityForm h2 {
+    margin-bottom: 10px;
+    font-size: 28px;
+  }
+  .slotBody small {
+    letter-spacing: 1px;
+  }
+}
+@media (max-height: 700px) and (min-width: 741px) {
+  .slotBody {
+    min-height: 190px;
+    padding: 14px 0;
+  }
+  .slotEmpty,
+  .portrait {
+    width: 104px;
+    height: 104px;
+  }
+  .roster {
+    padding-top: 2px;
+  }
+  .slots h1 {
+    margin: 8px 0 12px;
+    font-size: 38px;
+  }
+}
