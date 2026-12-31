@@ -1,0 +1,33 @@
+{
+  "name": "sbrp-webcity",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "node --env-file-if-exists=.env local.js",
+    "test": "node --test test/*.test.js",
+    "db": "node --env-file-if-exists=.env migrate.js"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/rajdhani": "^6.0.0",
+    "lucide-react": "latest",
+    "postgres": "^3.4.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "latest",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright-core": "latest",
+    "prettier": "^3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}
